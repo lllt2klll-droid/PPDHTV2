@@ -2,8 +2,13 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Bản đồ tư duy ôn tập Phương pháp dạy học Tiếng Việt ở tiểu học — 6 chương.">
+<meta name="theme-color" content="#7c5cff">
 <title>🧠 Ôn tập PPDHTV — Mind map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -26,9 +31,10 @@ body.dark{
   --shadow:0 8px 24px rgba(0,0,0,.45);
 }
 body{
-  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-family:"Quicksand","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
   color:var(--ink);
   overflow:hidden;
+  -webkit-text-size-adjust:100%;
   background:
     radial-gradient(900px 500px at 8% -8%, rgba(255,182,193,.35), transparent 60%),
     radial-gradient(800px 520px at 100% 0%, rgba(177,222,255,.4), transparent 60%),
@@ -86,7 +92,7 @@ body.dark{
 .btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
 
 /* ---------- stage ---------- */
-.stage{position:fixed;top:62px;left:0;right:0;bottom:0;overflow:hidden;cursor:grab}
+.stage{position:fixed;top:62px;left:0;right:0;bottom:0;overflow:hidden;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
 .stage.grabbing{cursor:grabbing}
 .canvas{position:absolute;top:0;left:0;transform-origin:0 0}
 #links{position:absolute;top:0;left:0;overflow:visible;pointer-events:none}
@@ -187,6 +193,56 @@ body.panelOpen .panel{transform:none}
   body.panelOpen .zoomctl{right:368px}
   .brand small{display:none}
 }
+
+/* ---------- máy tính bảng ---------- */
+@media (max-width:900px){
+  .hint{font-size:11px;padding:5px 10px;max-width:52vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* ---------- điện thoại: nút nhỏ gọn, giao diện vừa màn hình ---------- */
+@media (max-width:720px){
+  .topbar{height:50px;gap:7px;padding:0 8px}
+  .stage{top:50px}
+  .brand{gap:0}
+  .brand>div:last-child{display:none}
+  .brand .logo{width:28px;height:28px;border-radius:9px;font-size:15px}
+  .search\boxed{max-width:none}
+  .searchbox input{height:30px;border-radius:10px;font-size:13px;padding:0 30px 0 30px}
+  .searchbox .ic{left:9px;top:4px;font-size:13px}
+  .searchbox .kbd{display:none}
+  .results{top:36px;max-height:52vh}
+  .results .r{padding:8px 10px;font-size:13px}
+  .tools{gap:4px}
+  .btn{height:26px;padding:0 7px;font-size:11px;border-radius:8px;border-width:1.5px;gap:3px}
+  .zoomctl{right:8px;bottom:8px;padding:3px;gap:4px;border-radius:12px}
+  .zoomctl .btn{min-width:26px;padding:0 6px}
+  body.panelOpen .zoomctl{right:8px;opacity:0;pointer-events:none}
+  .hint{left:8px;bottom:8px;font-size:10.5px;padding:4px 9px;max-width:60vw}
+  .panel{top:56px;left:6px;right:6px;bottom:6px;width:auto;border-radius:18px}
+  body.panelOpen .zoomctl{right:8px}
+  .phead{padding:13px 14px 10px}
+  .ptitle h2{font-size:15.5px}
+  .pbadge{min-width:30px;height:30px;font-size:15px;border-radius:10px}
+  .pbody{padding:13px 14px 30px}
+  .blk .card,.pbody .ex,.pbody .note{padding:10px 12px;font-size:13.5px;border-radius:13px}
+  .pbody li,.pbody p{font-size:13.5px}
+  .chip{font-size:11.5px;padding:4px 9px}
+  .kid{font-size:11.5px;padding:5px 9px}
+  .node .t{font-size:12.5px}
+  .node .k{font-size:10.5px}
+  .node .cnt{font-size:9.5px}
+  .node{padding:7px 10px;border-radius:13px;border-width:2px}
+  .node.lv0{padding:12px 14px;border-radius:18px}
+  .node.lv0 .t{font-size:15px}
+  .node.lv1{padding:9px 34px 9px 12px;border-radius:14px}
+  .node.lv1 .t{font-size:13px}
+  .node.lv1 .emo{font-size:16px;left:-9px}
+  .tgl{width:20px;height:20px;font-size:10px;right:-9px;border-width:2px}
+}
+@media (max-width:400px){
+  .btn{height:24px;padding:0 6px;font-size:10.5px}
+  .searchbox input{font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -203,10 +259,10 @@ body.panelOpen .panel{transform:none}
     <div class="results" id="results"></div>
   </div>
   <div class="tools">
-    <button class="btn" id="btnExpand">📂 Mở hết</button>
-    <button class="btn" id="btnCollapse">📁 Gộp lại</button>
-    <button class="btn" id="btnFit">⤢ Vừa màn</button>
-    <button class="btn" id="btnTheme">🌙</button>
+    <button class="btn" id="btnExpand" title="Mở hết các nhánh">📂 Mở hết</button>
+    <button class="btn" id="btnCollapse" title="Gộp lại">📁 Gộp lại</button>
+    <button class="btn" id="btnFit" title="Vừa màn hình">⤢ Vừa màn</button>
+    <button class="btn" id="btnTheme" title="Đổi nền sáng / tối">🌙</button>
   </div>
 </header>
 
@@ -771,8 +827,9 @@ const ROOT = {
 /* =========================================================
    BỘ MÁY MIND MAP
    ========================================================= */
-const LVW = [320, 268, 252, 240, 228, 216];
-const HGAP = 74, VGAP = 15;
+const isSmall = window.matchMedia('(max-width:720px)').matches;
+const LVW = isSmall ? [206,178,166,158,150,144] : [320,268,252,240,228,216];
+const HGAP = isSmall ? 46 : 74, VGAP = isSmall ? 12 : 15;
 const stage = document.getElementById('stage');
 const canvas = document.getElementById('canvas');
 const nodesBox = document.getElementById('nodes');
@@ -972,6 +1029,50 @@ stage.addEventListener('wheel', e=>{
   panX = mx-(mx-panX)*nz/z; panY = my-(my-panY)*nz/z; z=nz; apply();
 },{passive:false});
 
+/* ---------- pan / zoom bằng ngón tay (điện thoại) ---------- */
+let pinchD=0;
+function tDist(t){ const dx=t[0].clientX-t[1].clientX, dy=t[0].clientY-t[1].clientY; return Math.hypot(dx,dy)||1; }
+function tMid(t,r){ return {x:(t[0].clientX+t[1].clientX)/2-r.left, y:(t[0].clientY+t[1].clientY)/2-r.top}; }
+stage.addEventListener('touchstart', e=>{
+  dragMoved=false;
+  if(e.touches.length===1){
+    dragging=true; pinchD=0;
+    sx=e.touches[0].clientX; sy=e.touches[0].clientY; sp={x:panX,y:panY};
+    stage.classList.add('grabbing');
+  } else if(e.touches.length===2){
+    dragging=false; pinchD=tDist(e.touches); dragMoved=true;
+  }
+},{passive:true});
+stage.addEventListener('touchmove', e=>{
+  if(e.touches.length===1 && dragging){
+    const dx=e.touches[0].clientX-sx, dy=e.touches[0].clientY-sy;
+    if(Math.abs(dx)+Math.abs(dy)>6) dragMoved=true;
+    panX=sp.x+dx; panY=sp.y+dy; apply();
+    e.preventDefault();
+  } else if(e.touches.length===2 && pinchD>0){
+    const r=stage.getBoundingClientRect();
+    const d=tDist(e.touches);
+    const nz=Math.min(2, Math.max(.2, z*(d/pinchD)));
+    const m=tMid(e.touches,r);
+    panX=m.x-(m.x-panX)*nz/z; panY=m.y-(m.y-panY)*nz/z; z=nz;
+    pinchD=d; dragMoved=true; apply();
+    document.getElementById('zReset').textContent=Math.round(z*100)+'%';
+    e.preventDefault();
+  }
+},{passive:false});
+function endTouch(e){
+  if(e.touches.length===1){           /* còn 1 ngón → tiếp tục kéo */
+    dragging=true; pinchD=0;
+    sx=e.touches[0].clientX; sy=e.touches[0].clientY; sp={x:panX,y:panY};
+  } else {
+    dragging=false; pinchD=0;
+    stage.classList.remove('grabbing');
+  }
+  setTimeout(()=>dragMoved=false, 60);
+}
+stage.addEventListener('touchend', endTouch, {passive:true});
+stage.addEventListener('touchcancel', endTouch, {passive:true});
+
 function zoom(f){
   const r=stage.getBoundingClientRect(), mx=r.width/2, my=r.height/2;
   const nz=Math.min(2,Math.max(.2,z*f));
@@ -1152,6 +1253,16 @@ function load(){
 }
 setInterval(save, 4000);
 window.addEventListener('beforeunload', save);
+
+/* ---------- giao diện điện thoại: nút ngắn + hướng dẫn ngắn ---------- */
+if(isSmall){
+  const short=(id,txt,title)=>{ const el=document.getElementById(id); if(el){ el.textContent=txt; el.title=title; } };
+  short('btnExpand','📂','Mở hết');
+  short('btnCollapse','📁','Gộp lại');
+  short('btnFit','⤢','Vừa màn hình');
+  const hint=document.querySelector('.hint');
+  if(hint) hint.innerHTML='💡 Chạm <b>▸</b> mở nhánh · Kéo di chuyển · Chụm 2 ngón zoom';
+}
 
 /* ---------- boot ---------- */
 function boot(){
