@@ -63,7 +63,7 @@ body.dark{
   background:linear-gradient(135deg,#ffd3e0,#d6e6ff);box-shadow:0 3px 0 rgba(0,0,0,.06);
 }
 .brand small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
-.search\boxed{position:relative;flex:1;max-width:440px}
+.searchbox{position:relative;flex:1;min-width:120px;max-width:440px}
 .searchbox input{
   width:100%;height:40px;border-radius:14px;border:2px solid var(--line);
   background:var(--card);color:var(--ink);padding:0 40px 0 38px;font-size:14px;outline:none;
@@ -206,9 +206,9 @@ body.panelOpen .panel{transform:none}
   .brand{gap:0}
   .brand>div:last-child{display:none}
   .brand .logo{width:28px;height:28px;border-radius:9px;font-size:15px}
-  .search\boxed{max-width:none}
+  .searchbox{max-width:none;min-width:0}
   .searchbox input{height:30px;border-radius:10px;font-size:13px;padding:0 30px 0 30px}
-  .searchbox .ic{left:9px;top:4px;font-size:13px}
+  .searchbox .ic{left:9px;top:7px;font-size:13px}
   .searchbox .kbd{display:none}
   .results{top:36px;max-height:52vh}
   .results .r{padding:8px 10px;font-size:13px}
@@ -217,7 +217,7 @@ body.panelOpen .panel{transform:none}
   .zoomctl{right:8px;bottom:8px;padding:3px;gap:4px;border-radius:12px}
   .zoomctl .btn{min-width:26px;padding:0 6px}
   body.panelOpen .zoomctl{right:8px;opacity:0;pointer-events:none}
-  .hint{left:8px;bottom:8px;font-size:10.5px;padding:4px 9px;max-width:60vw}
+  .hint{left:8px;bottom:8px;font-size:10px;padding:4px 8px;max-width:44vw;border-radius:999px}
   .panel{top:56px;left:6px;right:6px;bottom:6px;width:auto;border-radius:18px}
   body.panelOpen .zoomctl{right:8px}
   .phead{padding:13px 14px 10px}
