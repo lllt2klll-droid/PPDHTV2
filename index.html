@@ -998,10 +998,6 @@ function titleFor(p){
     }
   }
   t = t.replace(/[:：]\s*$/,'').trim();
-  if(t.length > 66){
-    const cut = t.slice(0,66), sp = cut.lastIndexOf(' ');
-    t = (sp > 40 ? cut.slice(0,sp) : cut) + '…';
-  }
   return t || 'Khổ bài';
 }
 function flatten(n, p){
@@ -1235,7 +1231,7 @@ function select(n, noCenter){
   if(n.q) h += blk('🎯 Gợi ý ra đề', `<div class="ex">${n.q}</div>`);
   if(n.kids.length){
     h += blk(n.paraKids?`📄 Từng khổ trong bài (${n.kids.length})`:`📂 Trong mục này (${n.kids.length})`,
-      `<div class="kids">${n.kids.map(k=>`<span class="kid" data-go="${k.id}">${(k.plain||'').slice(0,60)}</span>`).join('')}</div>`);
+      `<div class="kids">${n.kids.map(k=>`<span class="kid" data-go="${k.id}">${(k.plain||'')}</span>`).join('')}</div>`);
   }
   if(!h) h = `<div class="empty-p">Mục này chỉ có tiêu đề.<br>💡 Nhấn <b>▸</b> trên bản đồ để mở mục con.</div>`;
   body.innerHTML = h;
