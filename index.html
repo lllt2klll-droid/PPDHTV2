@@ -256,9 +256,17 @@ body.panelOpen .panel{transform:none}
 body.quiz .quizbtn{background:var(--accent);color:#fff;border-color:var(--accent)}
 body.quiz .quizbtn .pg{background:rgba(255,255,255,.25);color:#fff}
 
-/* bản mẫu: giữ nguyên ô, ẩn chữ */
+/* bản mẫu: giữ nguyên ô, ẩn chữ — trừ ô đã làm xong */
 body.quiz .node .t,body.quiz .node .k,body.quiz .node .cnt,body.quiz .node .emo{visibility:hidden}
+body.quiz .node.done .t,body.quiz .node.done .k,body.quiz .node.done .cnt,body.quiz .node.done .emo{visibility:visible}
 body.quiz .node.done{border-color:#22c55e!important;box-shadow:0 0 0 3px rgba(34,197,94,.32),var(--shadow)}
+body.quiz .node.done .t{color:#127a3b}
+body.quiz .node.lv0.done .t,body.quiz .node.lv1.done .t{color:#fff}
+body.quiz .node.done .t .no{color:inherit}
+body.dark body.quiz .node.done .t{color:#7ee2a8}
+body.dark body.quiz .node.lv0.done .t,body.dark body.quiz .node.lv1.done .t{color:#fff}
+body.quiz .node.done .t,body.quiz .node.done .k{animation:qfill .3s ease}
+@keyframes qfill{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 body.quiz .node.done::after{
   content:"✓";position:absolute;right:-10px;top:-10px;width:22px;height:22px;border-radius:50%;
   background:#22c55e;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;z-index:9;
