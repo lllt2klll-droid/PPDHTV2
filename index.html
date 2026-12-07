@@ -313,6 +313,104 @@ body.dark .qz .opt.good{color:#7ee2a8}
   .qz .opt{font-size:13.5px;padding:10px 12px;border-radius:12px;margin:7px 0}
   .qz .qacts .btn{height:30px;font-size:12px}
 }
+
+/* ---------- nút chế độ xem từng chương (tỏa ra) ---------- */
+.btn.radon{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* ---------- lưới chọn chương ---------- */
+.chapgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.chapgrid .ci{
+  display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;
+  padding:11px 12px;border-radius:14px;border:2px solid var(--line);
+  background:color-mix(in srgb,var(--pc,#7c5cff) 8%, var(--card));
+  color:var(--ink);font-family:inherit;cursor:pointer;transition:.13s;
+}
+.chapgrid .ci:hover{border-color:var(--pc);transform:translateY(-2px)}
+.chapgrid .ci b{font-size:13px;line-height:1.32}
+.chapgrid .ci span{font-size:11.5px;color:var(--muted);font-weight:600}
+.chapgrid .ci.on{border-color:var(--pc);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 32%, transparent)}
+
+/* ---------- xem dạng tỏa ra ---------- */
+body.radial .node.lv1 .tgl{display:none}
+body.radial .node.lv1{padding:15px 18px}
+body.radial .node.lv1 .cnt{margin-top:6px}
+
+@media (max-width:520px){
+  .chapgrid{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .chapgrid .ci{padding:9px 11px}
+  .chapgrid .ci b{font-size:12.5px}
+}
+
+/* ---------- bảng so sánh 5 kiểu dạy ---------- */
+.cmp{position:fixed;inset:0;z-index:85;display:none;background:rgba(22,18,45,.55);backdrop-filter:blur(4px);padding:14px}
+.cmp.on{display:block}
+.cmp .ccard{width:100%;height:100%;background:var(--card);border:2.5px solid var(--line);
+  border-radius:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.cmp .chead{display:flex;align-items:flex-start;gap:10px;justify-content:space-between;
+  padding:14px 16px 11px;border-bottom:2px dashed var(--line)}
+.cmp .ccrumb{font-size:11.5px;color:var(--muted);margin-bottom:5px}
+.cmp .ccrumb b{color:var(--accent)}
+.cmp h3{margin:0;font-size:17px;line-height:1.3}
+.cmp .qclose{width:30px;height:30px;flex:0 0 auto;border-radius:50%;border:2px solid var(--line);
+  background:var(--card);cursor:pointer;font-size:15px;color:var(--muted)}
+.cmp .qclose:hover{border-color:#ff7a7a;color:#ff7a7a}
+.cmp .chint{padding:10px 16px 0;font-size:13px;color:var(--muted);line-height:1.5}
+.cmp .cacts{display:flex;gap:7px;padding:10px 16px 2px;flex-wrap:wrap;align-items:center}
+.cmp .cacts .btn{height:29px;padding:0 11px;font-size:12px;border-radius:999px}
+.cmp .cnote{font-size:11.5px;color:var(--muted);margin-left:auto}
+.cmp .cscroll{flex:1;overflow:auto;padding:4px 16px 18px;-webkit-overflow-scrolling:touch}
+
+table.cmptbl{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;margin-top:8px}
+.cmptbl th,.cmptbl td{border-bottom:1px solid var(--line);vertical-align:top;padding:11px 12px;text-align:left}
+.cmptbl thead th{position:sticky;top:0;z-index:3;background:var(--card);
+  border-bottom:2.5px solid var(--line);font-size:12.5px;line-height:1.35;min-width:150px}
+.cmptbl thead th:first-child{left:0;z-index:4;min-width:172px}
+.cmptbl thead .chh{display:flex;flex-direction:column;gap:2px}
+.cmptbl thead .chh .cn{font-size:10.5px;font-weight:800;letter-spacing:.5px;color:var(--pc,var(--accent))}
+.cmptbl thead .chh .cti{font-weight:800}
+.cmptbl tbody th{position:sticky;left:0;z-index:2;background:var(--card);min-width:172px;
+  border-right:2px solid var(--line);font-size:13px;font-weight:700;line-height:1.35}
+.cmptbl tbody th .rq{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:4px;line-height:1.45}
+.cmptbl tbody th .rl{display:flex;align-items:center;gap:6px}
+.cmptbl tbody tr:hover td,.cmptbl tbody tr:hover th{background:color-mix(in srgb,var(--accent) 5%,var(--card))}
+
+.cmptbl .cell .show{height:27px;padding:0 11px;border-radius:999px;border:1.5px dashed var(--line);
+  background:color-mix(in srgb,var(--pc,#7c5cff) 7%,var(--card));color:var(--muted);
+  font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;transition:.13s;
+  display:inline-flex;align-items:center;gap:5px}
+.cmptbl .cell .show:hover{border-color:var(--pc,var(--accent));color:var(--pc,var(--accent))}
+.cmptbl .cell .cbody{display:none}
+.cmptbl .cell.on .cbody{display:block}
+.cmptbl .cell.on .show{display:none}
+.cmptbl .cell .none{font-size:13px;color:var(--muted);opacity:.65}
+.cmptbl .it{font-size:12.5px;line-height:1.5;padding:7px 9px;border-radius:10px;margin-bottom:7px;
+  background:color-mix(in srgb,var(--pc,#7c5cff) 6%,var(--card));
+  border:1.5px solid color-mix(in srgb,var(--pc,#7c5cff) 25%,transparent)}
+.cmptbl .it:last-child{margin-bottom:0}
+.cmptbl .it .no{display:inline-block;font-weight:800;color:#fff;background:var(--pc,var(--accent));
+  border-radius:6px;padding:0 5px;margin-right:6px;font-size:11px;line-height:17px;vertical-align:1px}
+.cmptbl .it .ttl{font-weight:700}
+.cmptbl .it .sm{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:4px}
+.cmptbl .it .sm b{color:var(--ink)}
+
+@media (max-width:720px){
+  .cmp{padding:6px}
+  .cmp .ccard{border-radius:16px}
+  .cmp .chead{padding:11px 12px 9px}
+  .cmp h3{font-size:15px}
+  .cmp .chint{padding:8px 12px 0;font-size:12.5px}
+  .cmp .cacts{padding:8px 12px 2px}
+  .cmp .cacts .btn{height:26px;padding:0 9px;font-size:11.5px}
+  .cmp .cnote{display:none}
+  .cmp .cscroll{padding:4px 12px 14px}
+  .cmptbl{min-width:760px}
+  .cmptbl thead th,.cmptbl tbody th{min-width:132px}
+  .cmptbl thead th:first-child,.cmptbl tbody th{min-width:132px}
+  .cmptbl th,.cmptbl td{padding:9px 9px}
+  .cmptbl tbody th{font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -332,6 +430,8 @@ body.dark .qz .opt.good{color:#7ee2a8}
     <button class="btn" id="btnExpand" title="Mở hết các nhánh">📂 Mở hết</button>
     <button class="btn" id="btnCollapse" title="Gộp lại">📁 Gộp lại</button>
     <button class="btn" id="btnFit" title="Vừa màn hình">⤢ Vừa màn</button>
+    <button class="btn" id="btnRadial" title="Xem một chương dạng tỏa ra">🧭 Từng chương</button>
+    <button class="btn" id="btnCmp" title="Bảng so sánh 5 kiểu dạy">📊 So sánh</button>
     <button class="btn" id="btnTheme" title="Đổi nền sáng / tối">🌙</button>
   </div>
 </header>
@@ -379,6 +479,42 @@ body.dark .qz .opt.good{color:#7ee2a8}
       <button class="btn" id="qzSkip">👀 Xem đáp án</button>
       <button class="btn solid" id="qzOk">Đóng</button>
     </div>
+  </div>
+</div>
+
+<div class="qz" id="chapPick">
+  <div class="qcard">
+    <div class="qhead">
+      <div>
+        <div class="qcrumb">🧭 Xem từng chương</div>
+        <h3>Chọn chương để xem dạng tỏa ra</h3>
+      </div>
+      <button class="qclose" id="cpClose" title="Đóng">✕</button>
+    </div>
+    <div class="qhint">Ô chương nằm giữa, các mục <b>tỏa đều 360°</b> quanh lõi · bấm <b>▸</b> để mở sâu hơn 👇</div>
+    <div class="chapgrid" id="chapGrid"></div>
+    <div class="qacts">
+      <button class="btn" id="cpExit">↩️ Trở lại sơ đồ thường</button>
+    </div>
+  </div>
+</div>
+
+<div class="cmp" id="cmp">
+  <div class="ccard">
+    <div class="chead">
+      <div>
+        <div class="ccrumb">📊 <b>Chế độ so sánh</b> · đối chiếu 5 kiểu dạy</div>
+        <h3>Bảng thông tin: Chương 1 → Chương 5</h3>
+      </div>
+      <button class="qclose" id="cmpClose" title="Đóng">✕</button>
+    </div>
+    <div class="chint">Mỗi ô <b>giấu nội dung</b> — bấm <b>👁 Hiện</b> để đọc. Dòng = tiêu chí, cột = kiểu dạy · số thứ tự giữ nguyên (1.1.1…) 👇</div>
+    <div class="cacts">
+      <button class="btn" id="cmpAll">👁 Hiện tất cả</button>
+      <button class="btn" id="cmpNone">🙈 Ẩn tất cả</button>
+      <span class="cnote" id="cmpStat"></span>
+    </div>
+    <div class="cscroll"><table class="cmptbl" id="cmpTbl"></table></div>
   </div>
 </div>
 
@@ -929,6 +1065,7 @@ const svg = document.getElementById('links');
 
 let z = 1, panX = 40, panY = 40;
 let selected = null;
+let radialOn = false, radialChap = null;
 let NODES = [];
 
 function buildTree(){
@@ -1029,7 +1166,17 @@ function els(n){
   n.el = d; nodesBox.appendChild(d);
 }
 
-function visible(n){ return !n.p || (n.p.open && visible(n.p)); }
+function visible(n){
+  if(radialOn){
+    if(n === radialChap) return true;
+    if(!radialChap || !underChap(n)) return false;
+    let c = n.p;
+    while(c && c !== radialChap){ if(!c.open) return false; c = c.p; }
+    return !!radialChap.open;
+  }
+  return !n.p || (n.p.open && visible(n.p));
+}
+function underChap(n){ let c=n.p; while(c){ if(c===radialChap) return true; c=c.p; } return false; }
 
 function render(){
   nodesBox.innerHTML = '';
@@ -1038,7 +1185,8 @@ function render(){
   // đo chiều cao
   NODES.forEach(n=>{ n.hh = n.el.offsetHeight; });
   computeH(ROOTN);
-  place(ROOTN, 0);
+  if(radialOn){ radialLayout(); }
+  else { place(ROOTN, 0); }
   NODES.forEach(n=>{ const v = visible(n); n.el.style.visibility = v?'visible':'hidden'; });
   drawLinks();
   if(selected && selected.el) selected.el.classList.add('sel');
@@ -1075,6 +1223,7 @@ function place(n, y0){
 
 let BOUNDS = {w:0,h:0};
 function drawLinks(){
+  if(radialOn){ radialLinks(); return; }
   let s = '';
   NODES.forEach(n=>{
     if(!n.open) return;
@@ -1165,7 +1314,7 @@ stage.addEventListener('touchcancel', endTouch, {passive:true});
 
 function zoom(f){
   const r=stage.getBoundingClientRect(), mx=r.width/2, my=r.height/2;
-  const nz=Math.min(2,Math.max(.2,z*f));
+  const nz=Math.min(2,Math.max(radialOn?.12:.2, z*f));
   panX=mx-(mx-panX)*nz/z; panY=my-(my-panY)*nz/z; z=nz; apply();
   document.getElementById('zReset').textContent=Math.round(z*100)+'%';
 }
@@ -1176,7 +1325,8 @@ document.getElementById('btnFit').onclick=fit;
 
 function fit(){
   const r=stage.getBoundingClientRect();
-  z=Math.max(.3, Math.min(1, Math.min((r.width-80)/BOUNDS.w, (r.height-60)/BOUNDS.h)));
+  const lo = radialOn ? .15 : .3;
+  z=Math.max(lo, Math.min(1, Math.min((r.width-80)/BOUNDS.w, (r.height-60)/BOUNDS.h)));
   panX=(r.width-BOUNDS.w*z)/2; panY=(r.height-BOUNDS.h*z)/2;
   apply(); document.getElementById('zReset').textContent=Math.round(z*100)+'%';
 }
@@ -1201,7 +1351,174 @@ function centerOn(n){
 
 /* ---------- expand / collapse ---------- */
 document.getElementById('btnExpand').onclick=()=>{ NODES.forEach(n=>{if(n.lv<5)n.open=true}); render(); };
-document.getElementById('btnCollapse').onclick=()=>{ NODES.forEach(n=>{ n.open = n.lv===0 }); render(); overview(); };
+document.getElementById('btnCollapse').onclick=()=>{
+  if(radialOn){ radialDepth(); render(); return; }
+  NODES.forEach(n=>{ n.open = n.lv===0 }); render(); overview();
+};
+
+/* =========================================================
+   CHẾ ĐỘ XEM TỪNG CHƯƠNG DẠNG TỎA RA 360°
+   ========================================================= */
+const btnRadial = document.getElementById('btnRadial');
+const chapPick = document.getElementById('chapPick');
+const chapGrid = document.getElementById('chapGrid');
+let RAD = {items:[], map:new Map(), rad:[], CX:0, CY:0};
+
+/* độ sâu mặc định: chương ở giữa + các mục cấp 2 tỏa quanh (▸ mở tiếp cấp sâu) */
+function radialDepth(){
+  const base = radialChap.lv;
+  NODES.forEach(n=>{ if(n===radialChap || underChap(n)) n.open = n.lv <= base; });
+}
+
+/* số lá của nhánh (tính theo cây đầy đủ → góc ổn định khi mở/đóng) */
+function pot(n){ return n.kids.length ? n.kids.reduce((s,k)=>s+pot(k),0) : 1; }
+
+function radialLayout(){
+  const chap = radialChap, small = isSmall;
+  const gap = small ? 32 : 54;
+  const minRing = small ? 88 : 128;
+
+  /* thu thập nhánh hiển thị + cấp (rel) */
+  const items = [];
+  (function walk(n, rel){
+    items.push({n, rel, ang:0});
+    if(!n.open) return;
+    kidList(n).forEach(k=> walk(k, rel+1));
+  })(chap, 0);
+  const map = new Map(items.map(o=>[o.n, o]));
+
+  /* kích thước theo vòng */
+  const ext = [], Es = [];
+  items.forEach(o=>{
+    const w = LVW[o.n.lv], h = o.n.hh || 90;
+    ext[o.rel] = Math.max(ext[o.rel]||0, Math.hypot(w/2, h/2));
+    (Es[o.rel] = Es[o.rel]||[]).push(0.637*(w+h));   // chiếu tiếp tuyến trung bình (2/π)
+  });
+  const Etyp = Es.map(a=> a.reduce((s,x)=>s+x,0)/a.length);
+  const maxRel = items.reduce((m,o)=>Math.max(m,o.rel), 0);
+
+  /* bán kính chuỗi: các vòng cách nhau đủ cho hộp */
+  const rad = [0];
+  for(let r=1; r<=maxRel; r++) rad[r] = rad[r-1] + Math.max(ext[r-1]||120, minRing) + gap;
+
+  /* gán góc: chia 360° theo số lá + sàn giãn đều (không để nhánh nào bị bóp góc) */
+  function assign(n, ang, slot, rel){
+    const o = map.get(n); if(!o) return;
+    o.ang = ang;
+    const ks = kidList(n); if(!ks.length) return;
+    const nr = rel+1;
+    const floor = Math.min(Math.PI, (Etyp[nr]||160)*1.2 / Math.max(rad[nr],1));
+    const tot = ks.reduce((s,k)=>s+pot(k),0) || ks.length;
+    const des = ks.map(k=> Math.max(slot*pot(k)/tot, floor));
+    const sum = des.reduce((s,x)=>s+x,0) || 1;
+    const sc = Math.min(1, slot/sum);
+    let cum = ang - slot/2;
+    ks.forEach((k,i)=>{ const w = des[i]*sc; assign(k, cum + w/2, w, nr); cum += w; });
+  }
+
+  /* nới bán kính theo cặp ô liền góc thật (chiều rộng + chiều cao theo vị trí) */
+  function chordPass(){
+    for(let r=1; r<=maxRel; r++){
+      const arr = items.filter(o=>o.rel===r)
+        .map(o=>({a:o.ang, w:LVW[o.n.lv], h:o.n.hh||90})).sort((p,q)=>p.a-q.a);
+      if(arr.length<2) continue;
+      let need = 0;
+      for(let i=0;i<arr.length;i++){
+        const j = (i+1)%arr.length;
+        const g = (j===0) ? arr[0].a + Math.PI*2 - arr[i].a : arr[j].a - arr[i].a;
+        if(g <= 0.001 || g >= Math.PI) continue;
+        const Ei = arr[i].w*Math.abs(Math.sin(arr[i].a)) + arr[i].h*Math.abs(Math.cos(arr[i].a));
+        const Ej = arr[j].w*Math.abs(Math.sin(arr[j].a)) + arr[j].h*Math.abs(Math.cos(arr[j].a));
+        const req = (Ei+Ej) / (4*Math.sin(g/2));
+        if(req > need) need = req;
+      }
+      if(need > rad[r]) rad[r] = Math.min(need, rad[r-1]*3 + 700);
+    }
+  }
+  assign(chap, -Math.PI/2, Math.PI*2, 0);
+  chordPass();
+  assign(chap, -Math.PI/2, Math.PI*2, 0);
+  chordPass();
+
+  /* toạ độ: lõi chương ở tâm (0,0) rồi dịch cho tất cả nằm dương */
+  items.forEach(o=>{
+    const px = rad[o.rel]*Math.cos(o.ang), py = rad[o.rel]*Math.sin(o.ang);
+    o.n.x = Math.round(px - LVW[o.n.lv]/2);
+    o.n.y = Math.round(py - (o.n.hh||90)/2);
+  });
+  let minX=1e9, minY=1e9;
+  items.forEach(o=>{ minX=Math.min(minX,o.n.x); minY=Math.min(minY,o.n.y); });
+  const ox = 80-minX, oy = 80-minY;
+  items.forEach(o=>{
+    o.n.x+=ox; o.n.y+=oy;
+    o.n.cy = o.n.y + Math.round((o.n.hh||90)/2);
+    o.n.el.style.left = o.n.x+'px';
+    o.n.el.style.top = o.n.y+'px';
+  });
+  RAD = {items, map, rad, CX:ox, CY:oy};
+}
+
+function radialLinks(){
+  const {items, map, rad, CX, CY} = RAD;
+  let s = '';
+  items.forEach(o=>{
+    const n = o.n; if(!n.open) return;
+    kidList(n).forEach(k=>{
+      const ko = map.get(k); if(!ko) return;
+      const x1 = n.x + LVW[n.lv]/2, y1 = n.cy;
+      const x2 = k.x + LVW[k.lv]/2, y2 = k.cy;
+      const r1 = rad[o.rel], r2 = rad[ko.rel];
+      const m1 = r1 + (r2-r1)*0.40, m2 = r1 + (r2-r1)*0.65;
+      const c1x = CX + m1*Math.cos(o.ang),  c1y = CY + m1*Math.sin(o.ang);
+      const c2x = CX + m2*Math.cos(ko.ang), c2y = CY + m2*Math.sin(ko.ang);
+      s += `<path d="M${x1} ${y1} C${c1x} ${c1y}, ${c2x} ${c2y}, ${x2} ${y2}"
+        fill="none" stroke="${k.color}" stroke-width="3" stroke-linecap="round" opacity=".5"
+        stroke-dasharray="${k.lv>=4?'6 6':'0'}"/>`;
+    });
+  });
+  let maxX=0, maxY=0;
+  items.forEach(o=>{ maxX=Math.max(maxX,o.n.x+LVW[o.n.lv]+10); maxY=Math.max(maxY,o.n.y+o.n.hh+40); });
+  BOUNDS = {w:maxX+80, h:maxY+80};
+  svg.setAttribute('width', BOUNDS.w); svg.setAttribute('height', BOUNDS.h);
+  svg.innerHTML = s;
+}
+
+/* ---------- hộp thoại chọn chương ---------- */
+function buildChapGrid(){
+  chapGrid.innerHTML = CH.map((c,i)=>{
+    const on = radialChap && radialChap.id === 'c'+i;
+    return `<button class="ci${on?' on':''}" data-id="c${i}" style="--pc:${c.color}">
+      <span>${c.emoji} ${c.no}</span><b>${esc(c.title)}</b></button>`;
+  }).join('');
+  chapGrid.querySelectorAll('.ci').forEach(b=>{
+    b.onclick = ()=>{
+      const n = NODES.find(x=>x.id===b.dataset.id);
+      if(n) enterRadial(n);
+    };
+  });
+}
+function openPicker(){ buildChapGrid(); chapPick.classList.add('on'); }
+function closePicker(){ chapPick.classList.remove('on'); }
+
+function enterRadial(chap){
+  if(quizOn) toggleQuiz();
+  radialOn = true; radialChap = chap;
+  document.body.classList.add('radial');
+  btnRadial.classList.add('radon');
+  radialDepth();
+  closePicker();
+  render(); fit();
+}
+function exitRadial(silent){
+  radialOn = false; radialChap = null;
+  document.body.classList.remove('radial');
+  btnRadial.classList.remove('radon');
+  if(!silent){ render(); overview(); }
+}
+btnRadial.onclick = openPicker;
+document.getElementById('cpClose').onclick = closePicker;
+document.getElementById('cpExit').onclick = ()=>{ closePicker(); if(radialOn) exitRadial(); };
+chapPick.addEventListener('click', e=>{ if(e.target === chapPick) closePicker(); });
 
 /* ---------- panel ---------- */
 function path(n){ const a=[]; let c=n; while(c){a.unshift(c); c=c.p;} return a; }
@@ -1302,6 +1619,7 @@ function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').repla
 function goRes(i){
   const o=curRes[i]; if(!o) return;
   resEl.classList.remove('on'); qEl.blur();
+  if(radialOn && o.n !== radialChap && !underChap(o.n)) exitRadial(true);
   openPath(o.n); select(o.n); centerOn(o.n);
 }
 qEl.addEventListener('input', doSearch);
@@ -1350,6 +1668,8 @@ if(isSmall){
   short('btnExpand','📂','Mở hết');
   short('btnCollapse','📁','Gộp lại');
   short('btnFit','⤢','Vừa màn hình');
+  short('btnRadial','🧭','Xem từng chương tỏa ra');
+  short('btnCmp','📊','Bảng so sánh 5 kiểu dạy');
   const hint=document.querySelector('.hint');
   if(hint) hint.innerHTML='💡 Chạm <b>▸</b> mở nhánh · Kéo di chuyển · Chụm 2 ngón zoom';
 }
@@ -1528,6 +1848,7 @@ document.getElementById('qzSkip').onclick = ()=>{
 
 function toggleQuiz(){
   quizOn = !quizOn;
+  if(quizOn && radialOn) exitRadial(false);
   document.body.classList.toggle('quiz', quizOn);
   quizLabel.textContent = quizOn ? 'Thoát điền sơ đồ' : 'Điền sơ đồ';
   closeQuiz();
@@ -1547,6 +1868,114 @@ document.addEventListener('keydown', e=>{
   if(e.key === 'Escape' && qz.classList.contains('on')) closeQuiz();
 });
 setTimeout(updateProg, 0);
+
+/* =========================================================
+   CHẾ ĐỘ SO SÁNH — BẢNG ĐỐI CHIẾU 5 KIỂU DẠY
+   Dòng = tiêu chí · Cột = Chương 1→5 · Ô giấu, bấm để hiện
+   ========================================================= */
+const CMP_CRIT = [
+  {ic:'📜', key:'nt', name:'Nguyên tắc',           q:'Những nguyên tắc nào phải nhớ?',
+   kw:['nguyên tắc']},
+  {ic:'🎯', key:'md', name:'Mục đích & Nhiệm vụ',  q:'Mục đích, nhiệm vụ của dạy học là gì?',
+   kw:['mục tiêu','nhiệm vụ','mục đích','tầm quan trọng','vai trò','yêu cầu']},
+  {ic:'🔄', key:'qt', name:'Quy trình',            q:'Quy trình lên lớp gồm những bước nào?',
+   kw:['quy trình','trình tự','giai đoạn','bước','tiến trình','lên lớp','thiết kế kế hoạch','chuẩn bị']},
+  {ic:'🧰', key:'pp', name:'Phương pháp & Biện pháp', q:'Dùng phương pháp, biện pháp nào?',
+   kw:['phương pháp','biện pháp','thủ thuật','chiến lược','kĩ thuật','kỹ thuật','cách','tổ chức','trò chơi']},
+  {ic:'📚', key:'nd', name:'Nội dung & Chương trình', q:'Nội dung, cấu trúc bài học gồm gì?',
+   kw:['chương trình','nội dung','cấu trúc','khái niệm','cơ sở','vấn đề chung']}
+];
+const CMP_N = /^\s*\d+(?:\.\d+)*\.?\s*/;          /* bỏ số thứ tự đầu dòng */
+
+function cmpTitle(n){ return (n.plain||'').replace(CMP_N,'').toLowerCase().trim(); }
+function cmpScore(title, crit){
+  let sc = 0, started = false;
+  for(let i=0;i<crit.kw.length;i++){
+    const kw = crit.kw[i];
+    if(title.indexOf(kw) === 0){ sc += 2; started = true; }
+    else if(title.indexOf(kw) >= 0){ sc += 1; }
+  }
+  return {sc, started};
+}
+/* chọn tiêu chí cho 1 mục: điểm cao nhất · hòa thì lấy cái “đầu dòng” */
+function cmpPick(n, parentCat){
+  const title = cmpTitle(n);
+  let best = null;
+  CMP_CRIT.forEach(c=>{
+    const r = cmpScore(title, c);
+    if(!best || r.sc > best.sc || (r.sc === best.sc && r.started && !best.started))
+      best = {key:c.key, sc:r.sc, started:r.started};
+  });
+  /* mục cấp 3 không tự nhận ra → kế thừa mục cha (vd 1.3.1..1.3.8 nằm dưới “các nguyên tắc”) */
+  if(parentCat && parentCat !== 'nd' && (!best || best.sc < 2)) return parentCat;
+  return best && best.sc > 0 ? best.key : 'nd';
+}
+/* bộ mục theo chương (chỉ cấp 2–3, chỉ Chương 1→5, chỉ mục có số thứ tự) */
+function cmpData(){
+  const rows = {};
+  CMP_CRIT.forEach(c=> rows[c.key] = {});
+  const chaps = NODES.filter(n=>n.lv===1).slice(0,5);
+  chaps.forEach(ch=>{
+    CMP_CRIT.forEach(c=> rows[c.key][ch.id] = []);
+    const lv2 = NODES.filter(n=> n.lv===2 && n.id.indexOf(ch.id+'-')===0 && CMP_N.test(n.plain||''));
+    lv2.forEach(a=>{
+      const catA = cmpPick(a, null);
+      rows[catA][ch.id].push(a);
+      NODES.filter(n=> n.lv===3 && n.id.indexOf(a.id+'-')===0 && CMP_N.test(n.plain||''))
+        .forEach(b=> rows[cmpPick(b, catA)][ch.id].push(b));
+    });
+  });
+  return {rows, chaps};
+}
+function cmpItem(n){
+  const raw = (n.plain||'').trim();
+  const num = (raw.match(/^\s*(\d+(?:\.\d+)*)/)||[,''])[1];
+  const ttl = raw.replace(CMP_N,'').replace(/\s+/g,' ').trim();
+  return `<div class="it"><span class="no">${esc(num)}</span><span class="ttl">${esc(ttl)}</span>` +
+         (n.s? `<span class="sm">${n.s}</span>` : '') + `</div>`;
+}
+function buildCmp(){
+  const {rows, chaps} = cmpData();
+  let h = '<thead><tr><th>Tiêu chí</th>';
+  chaps.forEach(ch=>{
+    const p = (ch.plain||'').split('·');
+    h += `<th><span class="chh" style="--pc:${ch.color}">` +
+         `<span class="cn">${esc((p[0]||'').trim())}</span>` +
+         `<span class="cti">${esc((p[1]||'').trim())}</span></span></th>`;
+  });
+  h += '</tr></thead><tbody>';
+  let total = 0;
+  CMP_CRIT.forEach(c=>{
+    h += `<tr><th><span class="rl">${c.ic} ${esc(c.name)}</span><span class="rq">${esc(c.q)}</span></th>`;
+    chaps.forEach(ch=>{
+      const list = rows[c.key][ch.id] || [];
+      total += list.length;
+      if(!list.length){ h += '<td class="cell"><span class="none">—</span></td>'; return; }
+      h += `<td class="cell" style="--pc:${ch.color}">` +
+           `<button class="show">👁 ${list.length} ý</button>` +
+           `<div class="cbody">${list.map(cmpItem).join('')}</div></td>`;
+    });
+    h += '</tr>';
+  });
+  document.getElementById('cmpTbl').innerHTML = h + '</tbody>';
+  document.getElementById('cmpStat').textContent =
+    `${CMP_CRIT.length} tiêu chí × ${chaps.length} kiểu dạy · ${total} ý`;
+}
+const cmpEl = document.getElementById('cmp');
+function openCmp(){ buildCmp(); cmpEl.classList.add('on'); }
+function closeCmp(){ cmpEl.classList.remove('on'); }
+document.getElementById('btnCmp').onclick = openCmp;
+document.getElementById('cmpClose').onclick = closeCmp;
+cmpEl.addEventListener('click', e=>{ if(e.target === cmpEl) closeCmp(); });
+document.getElementById('cmpAll').onclick  = ()=> cmpEl.querySelectorAll('.cell').forEach(c=>c.classList.add('on'));
+document.getElementById('cmpNone').onclick = ()=> cmpEl.querySelectorAll('.cell').forEach(c=>c.classList.remove('on'));
+document.getElementById('cmpTbl').addEventListener('click', e=>{
+  const b = e.target.closest('.show'); if(!b) return;
+  b.parentElement.classList.add('on');
+});
+document.addEventListener('keydown', e=>{
+  if(e.key === 'Escape' && cmpEl.classList.contains('on')) closeCmp();
+});
 
 /* ---------- boot ---------- */
 function boot(){
